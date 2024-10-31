@@ -5,19 +5,19 @@ import numpy as np
 import math
 
 # Open the sample DEM TIFF file
-dem_data = rasterio.open(r"output_SRTMGL1 tmb.tif")
+dem_data = rasterio.open(r"tmb1.tif")
 dem_array = dem_data.read(1)
 transform = dem_data.transform
 
-# Get the bounds of the DEM
+
 bounds = dem_data.bounds
 print(f"Bounds of the DEM: {bounds}")
 
-# Get the shape of the DEM array
+
 shape = dem_array.shape
 print(f"Shape of the DEM array: {shape}")
 
-# Get the transform of the DEM
+
 print(f"Transform of the DEM: {transform}")
 
 # Choose transmitter coordinates near the center of the DEM's geographic extent
@@ -37,14 +37,8 @@ if not (0 <= transmitter_x < shape[1] and 0 <= transmitter_y < shape[0]):
 
 print(f"Transmitter coordinates in grid: ({transmitter_x}, {transmitter_y})")
 
-# Define the z value for the transmitter
-# transmitter_z = 1700  # Example elevation value
-
-# # Assign the z value to the transmitter's location in the DEM array
-# dem_array[transmitter_y, transmitter_x] = transmitter_z
-
 # Define the integer to add to the current z value
-z_increment = 30  # Example increment value
+z_increment = 30 
 
 # Retrieve the current z value at the transmitter's location
 current_z_value = dem_array[transmitter_y, transmitter_x]
@@ -115,7 +109,7 @@ with rasterio.open(r"los.tif", 'w', **dem_data.meta) as dst:
 plt.contour(dem_array, cmap='plasma')
 plt.colorbar()
 plt.title('Digital Elevation Model')
-# plt.show()
+# 
 
 # Plot the visibility analysis
 plt.imshow(visibility_array, cmap='gray')
@@ -124,4 +118,31 @@ plt.title('Line of Sight Analysis')
 
 # Plot the transmitter location
 plt.plot(transmitter_x, transmitter_y, 'ro')
+# plt.show()
+
+pixel_size_x_deg = transform[0]
+pixel_size_y_deg = -transform[4]  # Negative because the y-coordinate decreases as you go down
+
+# Assuming the DEM is centered around a specific latitude
+# You can use the center latitude of the DEM for this calculation
+bounds = dem_data.bounds
+center_lat = (bounds.top + bounds.bottom) / 2
+
+# Convert pixel size from degrees to meters
+meters_per_degree_lat = 111000  # Approximate value
+meters_per_degree_lon = 111000 * math.cos(math.radians(center_lat))
+
+pixel_size_x_m = pixel_size_x_deg * meters_per_degree_lon
+pixel_size_y_m = pixel_size_y_deg * meters_per_degree_lat
+
+radius_meters = 600
+radius_pixels = radius_meters / pixel_size_x_m
+
+# Plot the 600m range circle
+circle = plt.Circle((transmitter_x, transmitter_y), radius_pixels, color='blue', fill=False, linestyle='--')
+plt.gca().add_patch(circle)
+
+# Ensure the plot limits are set to show the entire map
+plt.xlim(0, dem_array.shape[1])
+plt.ylim(dem_array.shape[0], 0)  # Inverted y-axis for correct display
 plt.show()
