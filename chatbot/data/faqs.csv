@@ -1,0 +1,6 @@
+question,answer,source
+"How do I reset my hotspot password?","Go to the portal, choose 'Forgot Password', enter your phone number, and follow the OTP steps.","seed-faq"
+"My voucher shows used, what now?","If a voucher is marked used, wait 10 minutes and try again. If still failing, contact support with your voucher number and time of attempt.","seed-faq"
+"Connection is slow in the evening.","Evening congestion can impact speed. Try moving closer to the router and avoid heavy downloads during peak times. If persistent, log a ticket with your node name.","seed-faq"
+"Cerificate not populating", "This could be due to a number of reasons. Scheduled date must be today or in the past. If its in the future Karen wont check the cert", "seed-faq"
+"GPS failing/ not populating", "Ensure that you have GPS permissions enabled on your browser /tell them where to find permissions depending on browser/. Also make sure you have a decent connection when pressing the get_gps button , "seed-faq"

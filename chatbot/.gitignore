@@ -1,0 +1,25 @@
+# Python venvs
+.venv/
+venv/
+env/
+
+# Python cache/artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.build/
+dist/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Secrets
+.env
+config/*.env
+properties/*secret*
+!config/README.md
+prop_dict.json

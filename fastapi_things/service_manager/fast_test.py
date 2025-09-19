@@ -56,13 +56,27 @@ def db_ping(db= Depends(db_dep)):
 
     con,cur = db
     
-    cmd = "SELECT 1"
+    cmd = '''SELECT 1'''
     cur.execute(cmd)
 
     row = cur.fetchone()
     if row:
         return {"status":"up"}
     return {"status": "down"}
+
+@app.get("/db/info")
+def db_info(db=Depends(db_dep)):
+    con, cur = db
+
+    cmd = '''SELECT DATABASE() AS db, 
+            VERSION() AS version'''
+
+    cur.execute(cmd)
+    row = cur.fetchone()
+    if row is None:
+        return {"database": None, "version": None}
+    return {"database": row.get("db"), "version": row.get("version")}
+
 
 
 if __name__ == "__main__":
