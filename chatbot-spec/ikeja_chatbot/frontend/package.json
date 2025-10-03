@@ -1,0 +1,9 @@
+{
+  "name": "ikeja-chatbot-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve -s . -l 5173",
+    "test": "echo \"No frontend tests configured\" && exit 0"
+  }
+}

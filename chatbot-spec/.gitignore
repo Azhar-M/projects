@@ -1,0 +1,102 @@
+# === Python ===
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# Installer logs
+pip-log.txt
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Pyenv
+.python-version
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+/.env/
+
+# Environment variables files (keep .env.example tracked)
+.env
+.env.*
+secrets.env
+
+# === IDEs and editors ===
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# === Frontend / node (if present) ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Static/build outputs
+frontend/dist/
+frontend/build/
+
+# === Databases / local state ===
+*.sqlite3
+*.db
+*.sqlite
+
+# === Python lint / type caches ===
+.mypy_cache/
+.pyre/
+
+# === Large model / data artifacts ===
+data/
+models/
+*.ckpt
+*.pth
+*.pt
+*.bin
+
+# Qdrant / migrated project archives (if you don't want these tracked)
+backend/external_qdrant/original_backup/
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Secrets and keys
+*.pem
+*.key
+*.crt
+
+# Optional: local VS Code workspace settings
+.vscode/settings.json
+
+# Keep README, docs and project source files tracked
+!README.md
+!docs/
+!ikeja_chatbot/
