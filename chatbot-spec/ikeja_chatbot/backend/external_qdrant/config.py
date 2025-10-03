@@ -1,5 +1,6 @@
 # Migrated config from external project. DO NOT include secrets in the repo.
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()

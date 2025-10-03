@@ -1,6 +1,7 @@
+from typing import Any, List
+
 from fastapi import APIRouter
 from pydantic import BaseModel
-from typing import List, Any
 
 router = APIRouter()
 

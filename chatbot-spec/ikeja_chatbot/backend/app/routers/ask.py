@@ -30,4 +30,6 @@ def ask_endpoint(request: AskRequest):
         return AskResponse(answer=answer_text, sources=None)
 
     result = ask_pipeline(request.question, top_k=5)
-    return AskResponse(answer=result.get("answer", ""), sources=result.get("sources", []))
+    return AskResponse(
+        answer=result.get("answer", ""), sources=result.get("sources", [])
+    )

@@ -1,13 +1,19 @@
 # Migrated ask logic (light edits for package layout)
 from typing import List
+
+from groq import Groq
 from huggingface_hub import InferenceClient
 from qdrant_client import QdrantClient
-from groq import Groq
 
 from backend.external_qdrant.config import (
-    GROQ_API_KEY, GROQ_MODEL,
-    HF_API_TOKEN, HF_EMBED_MODEL, EMBED_VECTOR_SIZE,
-    QDRANT_URL, QDRANT_API_KEY, QDRANT_COLLECTION
+    EMBED_VECTOR_SIZE,
+    GROQ_API_KEY,
+    GROQ_MODEL,
+    HF_API_TOKEN,
+    HF_EMBED_MODEL,
+    QDRANT_API_KEY,
+    QDRANT_COLLECTION,
+    QDRANT_URL,
 )
 
 _hf_client = InferenceClient(model=HF_EMBED_MODEL, token=HF_API_TOKEN, timeout=60)
@@ -32,15 +38,15 @@ def embed_query(text: str):
     vecs = _hf_client.feature_extraction(text)
     pooled = _pool_to_fixed(vecs)
     if len(pooled) != EMBED_VECTOR_SIZE:
-        raise RuntimeError(f"Embedding size mismatch: got {len(pooled)} expected {EMBED_VECTOR_SIZE}")
+        raise RuntimeError(
+            f"Embedding size mismatch: got {len(pooled)} expected {EMBED_VECTOR_SIZE}"
+        )
     return pooled
 
 
 def retrieve(client: QdrantClient, query_vec: List[float], top_k: int = 6):
     search = client.search(
-        collection_name=QDRANT_COLLECTION,
-        query_vector=query_vec,
-        limit=top_k
+        collection_name=QDRANT_COLLECTION, query_vector=query_vec, limit=top_k
     )
     return search
 
@@ -59,7 +65,7 @@ def build_prompt(user_q: str, contexts):
         payload = contexts[idx].payload or {}
         chunk = payload.get("text", "")
         source = payload.get("source", "unknown")
-        header = header + f"[{idx+1}] (source: {source})\n{chunk}\n\n"
+        header = header + f"[{idx + 1}] (source: {source})\n{chunk}\n\n"
         idx = idx + 1
 
     header = header + f"User question: {user_q}\n"
@@ -95,6 +101,7 @@ def context_confidence(results, good_threshold: float = 0.35):
 
 # Small wrapper used by the backend route later
 
+
 def ask_pipeline(question: str, top_k: int = 5):
     query_vec = embed_query(question)
     client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
@@ -108,5 +115,5 @@ def ask_pipeline(question: str, top_k: int = 5):
     prompt = build_prompt(question, results) + extra_hint
     final = answer_with_groq(prompt)
     # return both answer and the sources for traceability
-    sources = [r.payload.get('source', 'unknown') for r in results]
+    sources = [r.payload.get("source", "unknown") for r in results]
     return {"answer": final, "sources": sources}

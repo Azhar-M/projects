@@ -1,7 +1,10 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import health, ask, ingest
-import os
+
+from .routers import ask, health, ingest
+
 
 def create_app() -> FastAPI:
     app = FastAPI()
@@ -22,5 +25,6 @@ def create_app() -> FastAPI:
     app.include_router(ask.router, prefix="/api")
     app.include_router(ingest.router, prefix="/api")
     return app
+
 
 app = create_app()

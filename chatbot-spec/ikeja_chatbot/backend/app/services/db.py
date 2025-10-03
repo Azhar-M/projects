@@ -1,7 +1,8 @@
 import os
+from typing import Any, Dict
+
 import mysql.connector
 from mysql.connector import MySQLConnection
-from typing import Dict, Any
 
 
 def get_db_connection() -> MySQLConnection:

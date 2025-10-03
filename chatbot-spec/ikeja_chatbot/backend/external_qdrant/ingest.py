@@ -1,15 +1,20 @@
 # Migrated ingest logic (kept chunking/upsert helpers)
-import os
 import csv
+import os
 import time
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 from huggingface_hub import InferenceClient
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qmodels
 
 from backend.external_qdrant.config import (
-    HF_API_TOKEN, HF_EMBED_MODEL, EMBED_VECTOR_SIZE,
-    QDRANT_URL, QDRANT_API_KEY, QDRANT_COLLECTION
+    EMBED_VECTOR_SIZE,
+    HF_API_TOKEN,
+    HF_EMBED_MODEL,
+    QDRANT_API_KEY,
+    QDRANT_COLLECTION,
+    QDRANT_URL,
 )
 
 _hf_client = InferenceClient(model=HF_EMBED_MODEL, token=HF_API_TOKEN, timeout=60)
@@ -34,7 +39,9 @@ def embed_text(text: str):
     vecs = _hf_client.feature_extraction(text)
     pooled = _pool_to_fixed(vecs)
     if len(pooled) != EMBED_VECTOR_SIZE:
-        raise RuntimeError(f"Embedding size mismatch: got {len(pooled)} expected {EMBED_VECTOR_SIZE}")
+        raise RuntimeError(
+            f"Embedding size mismatch: got {len(pooled)} expected {EMBED_VECTOR_SIZE}"
+        )
     return pooled
 
 
@@ -120,9 +127,7 @@ def upsert_chunks(client: QdrantClient, chunks: List[Dict[str, Any]]):
         }
 
         point = qmodels.PointStruct(
-            id=int(time.time() * 1000) + idx,
-            vector=vector,
-            payload=payload
+            id=int(time.time() * 1000) + idx, vector=vector, payload=payload
         )
         points.append(point)
         idx = idx + 1
@@ -171,7 +176,9 @@ def run_ingest(data_dir: str = "data"):
             wrapped = []
             n = 0
             while n < len(texts):
-                wrapped.append({"text": texts[n], "source": os.path.basename(path), "title": None})
+                wrapped.append(
+                    {"text": texts[n], "source": os.path.basename(path), "title": None}
+                )
                 n = n + 1
             upsert_chunks(client, wrapped)
             total_chunks = total_chunks + len(texts)
@@ -181,7 +188,9 @@ def run_ingest(data_dir: str = "data"):
             wrapped = []
             n = 0
             while n < len(texts):
-                wrapped.append({"text": texts[n], "source": os.path.basename(path), "title": None})
+                wrapped.append(
+                    {"text": texts[n], "source": os.path.basename(path), "title": None}
+                )
                 n = n + 1
             upsert_chunks(client, wrapped)
             total_chunks = total_chunks + len(texts)
@@ -191,4 +200,6 @@ def run_ingest(data_dir: str = "data"):
 
         m = m + 1
 
-    print(f"Done. Upserted approximately {total_chunks} chunks into '{QDRANT_COLLECTION}'.")
+    print(
+        f"Done. Upserted approximately {total_chunks} chunks into '{QDRANT_COLLECTION}'."
+    )
